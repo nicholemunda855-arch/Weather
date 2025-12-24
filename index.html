@@ -5,30 +5,99 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Check Weather</title>
+    <title>WeatherNow - Check Weather</title>
     <link rel="stylesheet" href="main.css">
     <link rel="shortcut icon" type="image/jpg" href="/favicon_io/android-chrome-512x512.png" />
-
 </head>
 
 <body>
-    <div class="app-wrap">
+    <div class="app-wrap default-state">
         <header>
-            <input type="text" autocomplete="off" class="search-box" placeholder="Enter City Here...">
-
+            <div class="header-container">
+                <div class="header-background"></div>
+                <div class="header-content">
+                    <h1 class="app-title">WeatherNow</h1>
+                    <div class="search-wrapper">
+                        <div class="search-container">
+                            <input type="text" autocomplete="off" class="search-box" placeholder="Enter City Here...">
+                            <button class="search-btn" aria-label="Search">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <path d="m21 21-4.35-4.35"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="search-subtitle">Search any city worldwide</p>
+                        <div class="recent-searches" id="recentSearches"></div>
+                        <div class="unit-toggle-container">
+                            <button class="unit-toggle" id="unitToggle" aria-label="Toggle temperature unit">
+                                <span class="unit active" data-unit="c">°C</span>
+                                <span class="unit" data-unit="f">°F</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </header>
         <main>
-            <section class="location">
-                <div class="city"></div>
-                <div class="date"></div>
+            <section class="hero-empty" id="heroEmpty">
+                <div class="hero-icon" aria-hidden="true">
+                    <svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M17.5 19a4.5 4.5 0 0 0 .5-8.96A6 6 0 0 0 6.26 9a4.5 4.5 0 0 0 .76 8.9H17.5Z"></path>
+                        <path d="M13 4.1a5 5 0 0 0-4.9 4"></path>
+                    </svg>
+                </div>
+                <p class="hero-title">Check real-time weather anywhere in the world</p>
+                <p class="hero-subtitle">Start by searching for a city to see live conditions and a quick forecast.</p>
             </section>
-            <div class="current">
-
-                <div class="temp"><span></span></div>
-
-                <div class="weather"></div>
-                <div class="high-low"><span>Enter the City to Check Tempreture</span></div>
-
+            <div class="weather-card" id="weatherCard" style="display: none;">
+                <div class="loading-state" id="loadingState" style="display: none;">
+                    <div class="spinner"></div>
+                    <p class="loading-text">Fetching weather…</p>
+                </div>
+                <div class="error-message" id="errorMessage" style="display: none;">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <p>City not found. Please try again.</p>
+                </div>
+                <div class="weather-content" id="weatherContent">
+                    <section class="location">
+                        <div class="city"></div>
+                        <div class="date-time">
+                            <span class="date"></span>
+                            <span class="local-time" id="localTime"></span>
+                        </div>
+                    </section>
+                    <div class="current">
+                        <div class="temp-icon-container">
+                            <img class="weather-icon" id="weatherIcon" src="" alt="Weather icon" style="display: none;">
+                            <div class="temp"><span></span></div>
+                        </div>
+                        <div class="weather"></div>
+                        <div class="extra-info">
+                            <div class="info-item">
+                                <span class="info-label">Feels like</span>
+                                <span class="info-value" id="feelsLike">--</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Humidity</span>
+                                <span class="info-value" id="humidity">--</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Wind</span>
+                                <span class="info-value" id="windSpeed">--</span>
+                            </div>
+                        </div>
+                        <div class="high-low"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="forecast-section" id="forecastSection" style="display: none;">
+                <h3 class="forecast-title">5-Day Forecast</h3>
+                <div class="forecast-container" id="forecastContainer"></div>
             </div>
         </main>
     </div>
